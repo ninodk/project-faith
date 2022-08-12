@@ -3,7 +3,10 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.26132246376811596" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.2409794461899909" />
+        <entry key="app/src/main/res/layout/fragment_add_post.xml" value="0.3115203857421875" />
+        <entry key="app/src/main/res/layout/fragment_login.xml" value="0.2890625" />
+        <entry key="app/src/main/res/layout/fragment_profile.xml" value="0.2890625" />
       </map>
     </option>
   </component>
