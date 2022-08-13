@@ -6,6 +6,12 @@
         <item name="android:fontFamily">@font/roboto</item>
         <item name="android:paddingLeft">@dimen/small_padding</item>
         <item name="android:paddingTop">@dimen/small_padding</item>
+        <item name="android:paddingBottom">@dimen/small_padding</item>
         <item name="android:textSize">@dimen/text_size</item>
+    </style>
+
+    <style name="textLabel">
+        <item name="android:paddingLeft">@dimen/small_padding</item>
+        <item name="android:paddingTop">@dimen/small_padding</item>
     </style>
 </resources>
