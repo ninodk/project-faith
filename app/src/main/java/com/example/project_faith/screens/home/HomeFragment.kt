@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import com.example.project_faith.R
 import com.example.project_faith.databinding.FragmentHomeBinding
 
@@ -21,6 +23,11 @@ class HomeFragment : Fragment() {
     ): View? {
         val binding: FragmentHomeBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_home, container, false)
 
-        return super.onCreateView(inflater, container, savedInstanceState)
+        binding.addPostButton.setOnClickListener(
+            //Navigation controller ophalen van Navigation Host
+            //Nodig om te kunnen navigeren tussen verschillende bestemmingen
+            Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_addPostFragment)
+        )
+        return binding.root
     }
 }
