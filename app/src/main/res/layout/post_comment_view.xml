@@ -4,7 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
         <variable
-            name="post"
+            name="comment"
             type="com.example.project_faith.domain.Comment" />
     </data>
 
@@ -69,5 +69,18 @@
             app:layout_constraintStart_toEndOf="@+id/postComment_text"
             app:layout_constraintTop_toBottomOf="@+id/postCommentDescription_textview"
             app:layout_constraintVertical_bias="1.0" />
+
+        <Button
+            android:id="@+id/replyComment_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="Reply"
+            app:layout_constraintBottom_toTopOf="@+id/postComment_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/postCommentDescription_textview"
+            app:layout_constraintVertical_bias="0.0" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

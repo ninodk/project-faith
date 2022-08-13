@@ -2,27 +2,4 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <TextView
-        android:id="@+id/homeTitle_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/homeTitle"
-        style="@style/TitleStyle" />
-
-    <TextView
-        android:id="@+id/textView4"
-        style="@style/textLabel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Test Post"
-        android:textAlignment="center" />
-
-    <Button
-        android:id="@+id/button3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="comment" />
-
-</LinearLayout>
+    android:layout_height="match_parent"/>
