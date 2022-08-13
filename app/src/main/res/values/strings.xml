@@ -3,4 +3,6 @@
     <string name="postTitle">First Post</string>
     <string name="homeTitle">My Posts</string>
     <string name="AddPostTitle">Add Post</string>
+    <string name="button_favorite">Favorite</string>
+    <string name="button_comment">Comment</string>
 </resources>
