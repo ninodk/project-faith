@@ -10,20 +10,23 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+        //Association between Layout and Activity
+        setContentView(R.layout.activity_main)
+
+
         //  Up Button Support
         //Alternative method because we in activity method
         //We get NavController from NavHostFragment with the ID by using KTX extension
-        val navController = this.findNavController(R.id.myNavHostFragment)
+        val navController = this.findNavController(R.id.navHostFragment)
         //Link the NavController to our ActionBar
         NavigationUI.setupActionBarWithNavController(this, navController)
 
 
-        //Association between Layout and Activity
-        setContentView(R.layout.activity_main)
+
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        val navController = this.findNavController(R.id.myNavHostFragment)
+        val navController = this.findNavController(R.id.navHostFragment)
         return navController.navigateUp()
     }
 }
