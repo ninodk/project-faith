@@ -8,6 +8,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.DataBindingUtil.setContentView
 import androidx.fragment.app.Fragment
 import com.example.project_faith.R
+import com.example.project_faith.databinding.FragmentCommentBinding
 
 class CommentFragment : Fragment() {
 
@@ -21,6 +22,8 @@ class CommentFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return super.onCreateView(inflater, container, savedInstanceState)
+        val binding: FragmentCommentBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_comment, container, false)
+
+        return binding.root
     }
 }
