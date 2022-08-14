@@ -6,10 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.example.project_faith.R
 import com.example.project_faith.databinding.FragmentAddPostBinding
 
 class AddPostFragment : Fragment() {
+    private lateinit var viewModel: AddPostViewModel
+    private lateinit var binding: FragmentAddPostBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,8 +23,9 @@ class AddPostFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val binding: FragmentAddPostBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_post, container, false)
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_post, container, false)
 
+        viewModel = ViewModelProvider(this).get(AddPostViewModel::class.java)
         return binding.root
     }
 }

@@ -39,4 +39,8 @@
         android:id="@+id/aboutFragment"
         android:name="com.example.project_faith.screens.utils.AboutFragment"
         android:label="AboutFragment" />
+    <fragment
+        android:id="@+id/inboxFragment"
+        android:name="com.example.project_faith.screens.inbox.InboxFragment"
+        android:label="InboxFragment" />
 </navigation>
