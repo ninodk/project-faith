@@ -18,7 +18,11 @@
     <fragment
         android:id="@+id/addPostFragment"
         android:name="com.example.project_faith.screens.addPost.AddPostFragment"
-        android:label="AddPostFragment" />
+        android:label="AddPostFragment" >
+        <argument
+            android:name="postTitle"
+            app:argType="string" />
+    </fragment>
     <fragment
         android:id="@+id/commentFragment"
         android:name="com.example.project_faith.screens.comments.CommentFragment"

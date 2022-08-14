@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         val navController = this.findNavController(R.id.navHostFragment)
         // When we reach our startdestination we replace the up button with the Navigation Drawer Button
         // By Navigation UI
-        return NavigationUI.navigateUp(navController, drawerLayout)
+        //return NavigationUI.navigateUp(navController, drawerLayout)
         return navController.navigateUp()
     }
 }
