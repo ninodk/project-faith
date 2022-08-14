@@ -23,6 +23,7 @@ class CommentFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_comment, container, false)
+
         viewModel = ViewModelProvider(this).get(CommentViewModel::class.java)
         return binding.root
     }

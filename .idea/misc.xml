@@ -16,6 +16,7 @@
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.29739583333333336" />
         <entry key="app/src/main/res/layout/fragment_inbox.xml" value="0.20821075439453118" />
         <entry key="app/src/main/res/layout/fragment_login.xml" value="0.2890625" />
+        <entry key="app/src/main/res/layout/fragment_post.xml" value="0.5041705282669138" />
         <entry key="app/src/main/res/layout/fragment_profile.xml" value="0.2890625" />
         <entry key="app/src/main/res/layout/post_comment_view.xml" value="0.3342391304347826" />
         <entry key="app/src/main/res/layout/post_view.xml" value="0.3342391304347826" />
