@@ -6,4 +6,5 @@
     <string name="button_favorite">Favorite</string>
     <string name="button_comment">Comment</string>
     <string name="tempusernametag">\@ninormaal</string>
+    <string name="about">about</string>
 </resources>

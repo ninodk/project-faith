@@ -27,4 +27,12 @@
         android:id="@+id/postFragment"
         android:name="com.example.project_faith.screens.posts.PostFragment"
         android:label="PostFragment" />
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.project_faith.screens.profile.ProfileFragment"
+        android:label="ProfileFragment" />
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.project_faith.screens.utils.AboutFragment"
+        android:label="AboutFragment" />
 </navigation>
