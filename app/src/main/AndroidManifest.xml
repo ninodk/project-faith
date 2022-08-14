@@ -4,6 +4,7 @@
     package="com.example.project_faith">
 
     <application
+        android:name=".FaithApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

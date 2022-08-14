@@ -2,12 +2,15 @@ package com.example.project_faith
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.databinding.DataBindingUtil
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
+import com.example.project_faith.databinding.ActivityMainBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import timber.log.Timber
 
 class MainActivity : AppCompatActivity() {
     private lateinit var drawerLayout: DrawerLayout
@@ -15,8 +18,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Timber.i("OnCreate Called")
         //Association between Layout and Activity
         setContentView(R.layout.activity_main)
+
 
         // Initialize drawer layout
         drawerLayout = findViewById(R.id.drawerLayout)
@@ -43,5 +48,10 @@ class MainActivity : AppCompatActivity() {
         // By Navigation UI
         //return NavigationUI.navigateUp(navController, drawerLayout)
         return navController.navigateUp()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Timber.i("onStart Called")
     }
 }

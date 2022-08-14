@@ -7,11 +7,13 @@ import android.view.ViewGroup
 import androidx.core.view.MenuHost
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import com.example.project_faith.R
 import com.example.project_faith.databinding.FragmentHomeBinding
 import com.example.project_faith.screens.addPost.AddPostFragment
+import timber.log.Timber
 
 class HomeFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
