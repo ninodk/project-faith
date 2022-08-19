@@ -8,7 +8,7 @@ import com.example.project_faith.domain.Comment
 import com.example.project_faith.domain.Post
 import com.example.project_faith.domain.User
 
-@Database(entities = [Post::class, Comment::class, User::class], version = 1, exportSchema = false)
+@Database(entities = [Post::class, Comment::class,User::class], version = 1, exportSchema = false)
 abstract class FaithDatabase : RoomDatabase() {
     abstract val postDao: PostDao
     abstract val commentDao: CommentDao
