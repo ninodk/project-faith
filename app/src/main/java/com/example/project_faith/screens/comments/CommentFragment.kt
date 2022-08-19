@@ -32,10 +32,16 @@ class CommentFragment : Fragment() {
         viewModelFactory = CommentViewModelFactory("First comment")
         viewModel = ViewModelProvider(this, viewModelFactory).get(CommentViewModel::class.java)
 
-        // Add observer for text - will replace later by ViewModel added to Data Binding!!
-        viewModel.text.observe(viewLifecycleOwner, Observer { newText ->
-            binding.textView4.text = newText.toString()
-        })
+        //Automate communication between CommentViewModel and CommentView layout
+        binding.commentViewModel = viewModel
+        //Adding LiveData's Lifecycle owner
+        //Automates data binding layout -> no need for observers
+        binding.lifecycleOwner = this
+
+//        // Add observer for text - will replace later by ViewModel added to Data Binding!!
+//        viewModel.text.observe(viewLifecycleOwner, Observer { newText ->
+//            binding.textView4.text = newText.toString()
+//        })
 
         return binding.root
     }
