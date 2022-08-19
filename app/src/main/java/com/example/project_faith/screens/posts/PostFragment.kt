@@ -9,13 +9,14 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.navArgs
 import com.example.project_faith.R
 import com.example.project_faith.databinding.FragmentPostBinding
 import com.example.project_faith.databinding.PostViewBinding
 class PostFragment : Fragment() {
     private lateinit var binding: FragmentPostBinding
     private lateinit var viewModel: PostViewModel
-
+    private lateinit var viewModelFactory: PostViewModelFactory
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -37,6 +38,10 @@ class PostFragment : Fragment() {
             binding.postTitleTextview.text = newTitle
         })
 
-        return super.onCreateView(inflater, container, savedInstanceState)
+        //val postFragmentArgs by navArgs<PostFragmentArgs>()
+        viewModelFactory = PostViewModelFactory("First post","First description")
+        viewModel = ViewModelProvider(this, viewModelFactory).get(PostViewModel::class.java)
+
+        return binding.root
     }
 }

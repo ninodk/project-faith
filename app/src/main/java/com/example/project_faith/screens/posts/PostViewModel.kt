@@ -1,16 +1,24 @@
 package com.example.project_faith.screens.posts
 
 import android.util.Log
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 
-class PostViewModel : ViewModel() {
-    val title = MutableLiveData<String>()
-    val description = MutableLiveData<String>()
+class PostViewModel(title: String, description: String) : ViewModel() {
+    private val _title = MutableLiveData<String>()
+    val title: LiveData<String>
+        get() = _title
+
+    private val _description = MutableLiveData<String>()
+    val description: LiveData<String>
+        get() = _description
 
     init {
         Log.i("PostViewModel", "PostViewModel created")
+        _title.value = title
+        _description.value = description
     }
 
     override fun onCleared() {
@@ -18,6 +26,6 @@ class PostViewModel : ViewModel() {
         Log.i("PostViewModel", "PostViewModel destroyed")
     }
     fun newTitle(){
-        title.value = "updated title"
+        _title.value = "updated title"
     }
 }
