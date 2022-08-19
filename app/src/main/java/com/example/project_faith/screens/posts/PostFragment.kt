@@ -29,18 +29,21 @@ class PostFragment : Fragment() {
         //ViewModelProviders called again? (ex. Configuration Change) -> return a reference to an pre-existing PostViewModel associated
         //with this UI Controller/Fragment
         // This reastablishes the connection to the same ViewModel
-        viewModel = ViewModelProvider(this).get(PostViewModel::class.java)
-
-        binding.postCommentButton.setOnClickListener{
-            viewModel.newTitle()
-        }
-        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
-            binding.postTitleTextview.text = newTitle
-        })
 
         //val postFragmentArgs by navArgs<PostFragmentArgs>()
         viewModelFactory = PostViewModelFactory("First post","First description")
         viewModel = ViewModelProvider(this, viewModelFactory).get(PostViewModel::class.java)
+
+        // Add observer for title - will replace later by ViewModel added to Data Binding!!
+        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
+            binding.postTitleTextview.text = newTitle.toString()
+        })
+        // Add observer for description - will replace later by ViewModel added to Data Binding!!
+        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
+            binding.postTitleTextview.text = newTitle.toString()
+        })
+
+
 
         return binding.root
     }
