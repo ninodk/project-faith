@@ -30,14 +30,20 @@ class ProfileFragment : Fragment() {
         viewModelFactory = ProfileViewModelFactory("@nino","none")
         viewModel = ViewModelProvider(this, viewModelFactory).get(ProfileViewModel::class.java)
 
-        // Add observer for username - will replace later by ViewModel added to Data Binding!!
-        viewModel.username.observe(viewLifecycleOwner, Observer { newUsername ->
-            binding.textView.text = newUsername.toString()
-        })
-        // Add observer for avatar - will replace later by ViewModel added to Data Binding!!
-        viewModel.avatar.observe(viewLifecycleOwner, Observer { newAvatar ->
-            binding.textView2.text = newAvatar.toString()
-        })
+        //Automate communication between PostViewModel and PostView layout
+        binding.profileViewModel = viewModel
+        //Adding LiveData's Lifecycle owner
+        //Automates data binding layout -> no need for observers
+        binding.lifecycleOwner = this
+
+//        // Add observer for username - will replace later by ViewModel added to Data Binding!!
+//        viewModel.username.observe(viewLifecycleOwner, Observer { newUsername ->
+//            binding.textView.text = newUsername.toString()
+//        })
+//        // Add observer for avatar - will replace later by ViewModel added to Data Binding!!
+//        viewModel.avatar.observe(viewLifecycleOwner, Observer { newAvatar ->
+//            binding.textView2.text = newAvatar.toString()
+//        })
 
         return binding.root
     }

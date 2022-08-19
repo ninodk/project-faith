@@ -23,4 +23,7 @@ class ProfileViewModel(username: String, avatar: String) : ViewModel() {
         super.onCleared()
         Log.i("ProfileViewModel", "ProfileViewModel destroyed")
     }
+    fun edit(){
+        Log.i("ProfileViewModel", "Here will happen the profile edit")
+    }
 }
