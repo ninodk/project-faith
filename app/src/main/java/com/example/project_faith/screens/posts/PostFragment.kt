@@ -34,14 +34,20 @@ class PostFragment : Fragment() {
         viewModelFactory = PostViewModelFactory("First post","First description")
         viewModel = ViewModelProvider(this, viewModelFactory).get(PostViewModel::class.java)
 
-        // Add observer for title - will replace later by ViewModel added to Data Binding!!
-        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
-            binding.postTitleTextview.text = newTitle.toString()
-        })
-        // Add observer for description - will replace later by ViewModel added to Data Binding!!
-        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
-            binding.postTitleTextview.text = newTitle.toString()
-        })
+        //Automate communication between PostViewModel and PostView layout
+        binding.postViewModel = viewModel
+        //Adding LiveData's Lifecycle owner
+        //Automates data binding layout -> no need for observers
+        binding.lifecycleOwner = this
+
+//        // Add observer for title - will replace later by ViewModel added to Data Binding!!
+//        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
+//            binding.postTitleTextview.text = newTitle.toString()
+//        })
+//        // Add observer for description - will replace later by ViewModel added to Data Binding!!
+//        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
+//            binding.postTitleTextview.text = newTitle.toString()
+//        })
 
 
 

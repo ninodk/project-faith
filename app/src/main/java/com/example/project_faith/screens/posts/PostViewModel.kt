@@ -7,6 +7,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 
 class PostViewModel(title: String, description: String) : ViewModel() {
+    private val _favoritePosts = MutableLiveData<ArrayList<String>>()
+    val favoritePosts: LiveData<ArrayList<String>>
+        get() = _favoritePosts
+
     private val _title = MutableLiveData<String>()
     val title: LiveData<String>
         get() = _title
@@ -27,5 +31,8 @@ class PostViewModel(title: String, description: String) : ViewModel() {
     }
     fun newTitle(){
         _title.value = "updated title"
+    }
+    fun addToFavorites(){
+        _favoritePosts.value?.add("test");
     }
 }
