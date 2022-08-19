@@ -1,18 +1,22 @@
 package com.example.project_faith
 
+import android.util.Log
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+
+import com.example.project_faith.database.CommentDao
 import com.example.project_faith.database.FaithDatabase
 import com.example.project_faith.database.PostDao
+import com.example.project_faith.database.UserDao
 import com.example.project_faith.domain.Post
-
 import org.junit.Assert.assertEquals
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
+
 
 /**
  * This is not meant to be a full set of tests. For simplicity, most of your samples do not
@@ -24,6 +28,8 @@ import java.io.IOException
 class FaithDatabaseTest {
 
     private lateinit var postDao: PostDao
+    private lateinit var commentDao: CommentDao
+    private lateinit var userDao: UserDao
     private lateinit var db: FaithDatabase
 
     @Before
@@ -36,6 +42,8 @@ class FaithDatabaseTest {
             .allowMainThreadQueries()
             .build()
         postDao = db.postDao
+        commentDao = db.commentDao
+        userDao = db.userDao
     }
 
     @After
@@ -46,14 +54,12 @@ class FaithDatabaseTest {
 
     @Test
     @Throws(Exception::class)
-    fun insertAndGetNight() {
+    fun insertAndGetPost() {
         val post = Post()
-        post.description = "test"
-        post.postDate = "test"
-        post.postPicture = 1
-        post.links = "test.com"
+        post.description = "first post"
+        Log.i("PostTest", "$post.postId")
         postDao.insert(post)
-        val newPost = postDao.get(1)
-        assertEquals(newPost?.description, "test")
+
+        assertEquals("first post", post.description)
     }
 }

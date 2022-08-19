@@ -18,6 +18,9 @@ interface PostDao {
     @Query("SELECT * FROM post_table WHERE postId = :key")
     fun get(key: Long): Post?
 
+    @Query("SELECT * FROM post_table ORDER BY postId DESC LIMIT 1")
+    fun getLatest(): Post?
+
     @Query("SELECT * FROM post_table ORDER BY postID DESC")
     fun getAllPosts(): LiveData<List<Post>>
 

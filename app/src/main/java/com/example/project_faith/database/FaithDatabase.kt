@@ -18,8 +18,9 @@ abstract class FaithDatabase : RoomDatabase() {
         //Keeps the value of INSTANCE always up-to-date and stays the same for all execution threads
         //Value of volatile never gets cashed
         //Changes made by 1 thread, is immediately visible for other threads
-        @Volatile
+
         //Holds an instance of the database (when we get one) (SINGLETON)
+        @Volatile
         private var INSTANCE: FaithDatabase? = null
 
         fun getInstance(context: Context): FaithDatabase {
