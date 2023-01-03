@@ -11,45 +11,53 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.navArgs
 import com.example.project_faith.R
+import com.example.project_faith.database.FaithDatabase
+import com.example.project_faith.database.PostDao
 import com.example.project_faith.databinding.FragmentPostBinding
 import com.example.project_faith.databinding.PostViewBinding
 class PostFragment : Fragment() {
     private lateinit var binding: FragmentPostBinding
-    private lateinit var viewModel: PostViewModel
+    private lateinit var postViewModel: PostViewModel
     private lateinit var viewModelFactory: PostViewModelFactory
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_post, container, false)
         Log.i("PostFragment", "Called ViewModelProvider")
-        // First time of exection of this line and request a PostViewModel from the ViewModelProvider
-        // Creates a new instance of PostViewModel
-        // That instance is associated with this fragment class
-        //ViewModelProviders called again? (ex. Configuration Change) -> return a reference to an pre-existing PostViewModel associated
-        //with this UI Controller/Fragment
-        // This reastablishes the connection to the same ViewModel
-
+        /**
+         * Application Context reference to its connected fragment
+         * We pass this to our ViewModelProvider
+         * Function requireNotNull
+         *      throws an IllegalArgumentException when value is null
+         */
+        val application = requireNotNull(this.activity).application
+        /**
+         * Defining a data source through a dependency of a DAO
+         */
+        val dataSource = FaithDatabase.getInstance(application).postDao
+        /**
+         * First time of execution of this line and request a PostViewModel from the ViewModelProvider
+         *      Creates a new instance of PostViewModel
+         *      That instance is associated with this fragment class
+         * ViewModelProviders called again? (ex. Configuration Change)
+         *      return a reference to an pre-existing PostViewModel associated with this UI Controller/Fragment
+         *      This reestablishes the connection to the same ViewModel
+         */
         //val postFragmentArgs by navArgs<PostFragmentArgs>()
-        viewModelFactory = PostViewModelFactory("First post","First description")
-        viewModel = ViewModelProvider(this, viewModelFactory).get(PostViewModel::class.java)
+        viewModelFactory = PostViewModelFactory(dataSource, application)
+        postViewModel = ViewModelProvider(this, viewModelFactory)[PostViewModel::class.java]
 
-        //Automate communication between PostViewModel and PostView layout
-        binding.postViewModel = viewModel
-        //Adding LiveData's Lifecycle owner
-        //Automates data binding layout -> no need for observers
+        /**
+         * Setting current activity as Lifecycle owner of the binding
+         *      Observing binding LiveData updates
+         */
         binding.lifecycleOwner = this
-
-//        // Add observer for title - will replace later by ViewModel added to Data Binding!!
-//        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
-//            binding.postTitleTextview.text = newTitle.toString()
-//        })
-//        // Add observer for description - will replace later by ViewModel added to Data Binding!!
-//        viewModel.title.observe(viewLifecycleOwner, Observer { newTitle ->
-//            binding.postTitleTextview.text = newTitle.toString()
-//        })
-
-
+        /**
+         * Automate communication between PostViewModel and PostView layout
+         */
+        binding.postViewModel = postViewModel
 
         return binding.root
     }
