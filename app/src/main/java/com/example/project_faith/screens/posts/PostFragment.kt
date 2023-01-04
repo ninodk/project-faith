@@ -7,18 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.fragment.navArgs
 import com.example.project_faith.R
 import com.example.project_faith.database.FaithDatabase
-import com.example.project_faith.database.PostDao
 import com.example.project_faith.databinding.FragmentPostBinding
-import com.example.project_faith.databinding.PostViewBinding
 class PostFragment : Fragment() {
     private lateinit var binding: FragmentPostBinding
     private lateinit var postViewModel: PostViewModel
-    private lateinit var viewModelFactory: PostViewModelFactory
+    private lateinit var postViewModelFactory: PostViewModelFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,8 +41,8 @@ class PostFragment : Fragment() {
          *      return a reference to an pre-existing PostViewModel associated with this UI Controller/Fragment
          *      This reestablishes the connection to the same ViewModel
          */
-        viewModelFactory = PostViewModelFactory(dataSource, application)
-        postViewModel = ViewModelProvider(this, viewModelFactory)[PostViewModel::class.java]
+        postViewModelFactory = PostViewModelFactory(dataSource, application)
+        postViewModel = ViewModelProvider(this, postViewModelFactory)[PostViewModel::class.java]
 
         /**
          * Setting current activity as Lifecycle owner of the binding
