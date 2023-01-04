@@ -4,11 +4,8 @@ import android.util.Log
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.project_faith.database.*
 
-import com.example.project_faith.database.CommentDao
-import com.example.project_faith.database.FaithDatabase
-import com.example.project_faith.database.PostDao
-import com.example.project_faith.database.UserDao
 import com.example.project_faith.domain.Post
 import org.junit.Assert.assertEquals
 import org.junit.After
@@ -30,6 +27,8 @@ class FaithDatabaseTest {
     private lateinit var postDao: PostDao
     private lateinit var commentDao: CommentDao
     private lateinit var userDao: UserDao
+    private lateinit var conversationDao: ConversationDao
+    private lateinit var chatDao: ChatDao
     private lateinit var db: FaithDatabase
 
     @Before
@@ -44,6 +43,8 @@ class FaithDatabaseTest {
         postDao = db.postDao
         commentDao = db.commentDao
         userDao = db.userDao
+        conversationDao = db.conversationDao
+        chatDao = db.chatDao
     }
 
     @After
