@@ -1,0 +1,19 @@
+package com.example.project_faith.screens.addPost
+
+import android.app.Application
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.example.project_faith.database.PostDao
+
+class AddPostViewModelFactory(
+    private val database: PostDao,
+    private val application: Application
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(AddPostViewModel::class.java)) {
+            return AddPostViewModel(database, application) as T
+        }
+        throw IllegalArgumentException("Unknown AddPostViewModel class")
+
+    }
+}
