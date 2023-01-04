@@ -12,13 +12,14 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.project_faith.R
+import com.example.project_faith.database.FaithDatabase
 import com.example.project_faith.databinding.FragmentCommentBinding
 
 class CommentFragment : Fragment() {
 
     private lateinit var binding: FragmentCommentBinding
-    private lateinit var viewModel: CommentViewModel
-    private lateinit var viewModelFactory: CommentViewModelFactory
+    private lateinit var commentViewModel: CommentViewModel
+    private lateinit var commentViewModelFactory: CommentViewModelFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,22 +27,37 @@ class CommentFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_comment, container, false)
+        /**
+         * Application Context reference to its connected fragment
+         * We pass this to our ViewModelProvider
+         * Function requireNotNull
+         *      @throws: IllegalArgumentException when value is null
+         */
+        val application = requireNotNull(this.activity).application
+        /**
+         * Defining a data source through a dependency of a DAO
+         */
+        val dataSource = FaithDatabase.getInstance(application).commentDao
+        /**
+         * First time of execution of this line and request a CommentViewModel from the ViewModelProvider
+         *      Creates a new instance of CommentViewModel
+         *      That instance is associated with this fragment class
+         * ViewModelProviders called again? (ex. Configuration Change)
+         *      return a reference to an pre-existing CommentViewModel associated with this UI Controller/Fragment
+         *      This reestablishes the connection to the same ViewModel
+         */
+        commentViewModelFactory = CommentViewModelFactory(dataSource, application)
+        commentViewModel = ViewModelProvider(this, commentViewModelFactory)[CommentViewModel::class.java]
 
-        //We specify to the the ViewModelProviders to use this factory for the creation of the CommentViewModel
-        //It uses the Create method to create the ViewModel
-        viewModelFactory = CommentViewModelFactory("First comment")
-        viewModel = ViewModelProvider(this, viewModelFactory).get(CommentViewModel::class.java)
-
-        //Automate communication between CommentViewModel and CommentView layout
-        binding.commentViewModel = viewModel
-        //Adding LiveData's Lifecycle owner
-        //Automates data binding layout -> no need for observers
+        /**
+         * Setting current activity as Lifecycle owner of the binding
+         *      Observing binding LiveData updates
+         */
         binding.lifecycleOwner = this
-
-//        // Add observer for text - will replace later by ViewModel added to Data Binding!!
-//        viewModel.text.observe(viewLifecycleOwner, Observer { newText ->
-//            binding.textView4.text = newText.toString()
-//        })
+        /**
+         * Automate communication between CommentViewModel and CommentView layout
+         */
+        binding.commentViewModel = commentViewModel
 
         return binding.root
     }
