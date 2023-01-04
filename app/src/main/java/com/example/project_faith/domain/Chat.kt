@@ -14,4 +14,4 @@ data class Chat(
 
     @ColumnInfo(name = "createdAt_chat")
     var createdAt: String = "",
-)
+    )

@@ -40,4 +40,8 @@ interface ConversationDao {
 
     @Query("DELETE FROM conversation_table WHERE conversationId  = :key")
     fun clear(key: Long)
+
+    //Get number of conversations present
+    @Query("SELECT COUNT(*) FROM conversation_table")
+    fun numberOfConvos(): Int
 }

@@ -39,4 +39,8 @@ interface PostDao {
 
     @Query("DELETE FROM post_table WHERE postId = :key")
     fun clear(key: Long)
+
+    //Get number of posts present
+    @Query("SELECT COUNT(*) FROM conversation_table")
+    fun numberOfPosts(): Int
 }
