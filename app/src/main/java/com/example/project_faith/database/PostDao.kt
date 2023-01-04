@@ -21,7 +21,17 @@ interface PostDao {
     @Query("SELECT * FROM post_table ORDER BY postId DESC LIMIT 1")
     fun getLatest(): Post?
 
-    @Query("SELECT * FROM post_table ORDER BY postID DESC")
+    /**
+     * LiveData in RoomDB
+     *      The LiveData gets updated when the database gets updated
+     *      Only have to call it once
+     *      No need to specify an observer
+     *      Data changes?
+     *          UI updates itself and shows updated data
+     *          We don't have to call for the updated data again
+     *      Saves us time and bugs
+     */
+    @Query("SELECT * FROM post_table ORDER BY postId DESC")
     fun getAllPosts(): LiveData<List<Post>>
 
     @Query("DELETE FROM post_table")
