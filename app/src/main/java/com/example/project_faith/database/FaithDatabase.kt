@@ -4,15 +4,15 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.project_faith.domain.Comment
-import com.example.project_faith.domain.Post
-import com.example.project_faith.domain.User
+import com.example.project_faith.domain.*
 
-@Database(entities = [Post::class, Comment::class,User::class], version = 1, exportSchema = false)
+@Database(entities = [Post::class, Comment::class,User::class, Conversation::class, Chat::class], version = 1, exportSchema = false)
 abstract class FaithDatabase : RoomDatabase() {
     abstract val postDao: PostDao
     abstract val commentDao: CommentDao
     abstract val userDao: UserDao
+    abstract val chatDao: ChatDao
+    abstract val conversationDao: ConversationDao
 
     companion object {
         //Keeps the value of INSTANCE always up-to-date and stays the same for all execution threads
