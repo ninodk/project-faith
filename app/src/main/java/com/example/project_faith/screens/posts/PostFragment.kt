@@ -30,7 +30,7 @@ class PostFragment : Fragment() {
          * Application Context reference to its connected fragment
          * We pass this to our ViewModelProvider
          * Function requireNotNull
-         *      throws an IllegalArgumentException when value is null
+         *      @throws: IllegalArgumentException when value is null
          */
         val application = requireNotNull(this.activity).application
         /**
@@ -45,7 +45,6 @@ class PostFragment : Fragment() {
          *      return a reference to an pre-existing PostViewModel associated with this UI Controller/Fragment
          *      This reestablishes the connection to the same ViewModel
          */
-        //val postFragmentArgs by navArgs<PostFragmentArgs>()
         viewModelFactory = PostViewModelFactory(dataSource, application)
         postViewModel = ViewModelProvider(this, viewModelFactory)[PostViewModel::class.java]
 

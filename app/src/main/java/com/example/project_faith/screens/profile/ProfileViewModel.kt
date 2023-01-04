@@ -1,11 +1,18 @@
 package com.example.project_faith.screens.profile
 
+import android.app.Application
 import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.project_faith.database.UserDao
 
-class ProfileViewModel(username: String, avatar: String) : ViewModel() {
+class ProfileViewModel(val database: UserDao, application: Application) : AndroidViewModel(application) {
+
+    /**
+     * Backing property
+     */
     private val _username = MutableLiveData<String>()
     val username: LiveData<String>
         get() = _username
@@ -15,8 +22,8 @@ class ProfileViewModel(username: String, avatar: String) : ViewModel() {
 
     init{
         Log.i("ProfileViewModel", "ProfileViewModel created")
-        _username.value = username
-        _avatar.value = avatar
+        _username.value = "nino"
+        _avatar.value = ""
     }
 
     override fun onCleared() {
