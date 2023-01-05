@@ -8,9 +8,11 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.example.project_faith.R
 import com.example.project_faith.database.FaithDatabase
 import com.example.project_faith.databinding.FragmentAddPostBinding
+import com.example.project_faith.screens.posts.PostFragmentDirections
 
 class AddPostFragment : Fragment() {
     private lateinit var addPostViewModel: AddPostViewModel
@@ -46,6 +48,7 @@ class AddPostFragment : Fragment() {
          *      return a reference to an pre-existing AddPostViewModel associated with this UI Controller/Fragment
          *      This reestablishes the connection to the same ViewModel
          */
+        val arguments = AddPostFragmentArgs.fromBundle(requireArguments())
         addPostViewModelFactory = AddPostViewModelFactory(dataSource, application)
         addPostViewModel = ViewModelProvider(this, addPostViewModelFactory)[AddPostViewModel::class.java]
         /**
@@ -61,10 +64,13 @@ class AddPostFragment : Fragment() {
          * OnClickListeners
          */
         binding.submitPostButton.setOnClickListener{
-            addPostViewModel.updateTitle()
+            addPostViewModel.onAdd()
         }
-        addPostViewModel.postTitle.observe(viewLifecycleOwner, Observer { newTitle ->
-            binding.textView3.text = newTitle
+        addPostViewModel.saveEvent.observe(viewLifecycleOwner, Observer { saveEvent ->
+            if(saveEvent == true){
+                this.findNavController().navigate(AddPostFragmentDirections.actionAddPostFragmentToHomeFragment())
+                addPostViewModel.createFinished()
+            }
         })
 
         return binding.root

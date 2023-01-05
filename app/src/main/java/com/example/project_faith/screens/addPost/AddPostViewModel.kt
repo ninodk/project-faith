@@ -27,7 +27,7 @@ class AddPostViewModel(val database: PostDao, application: Application) :
      * the main thread on Android. This is a sensible default because most coroutines started by
      * a [ViewModel] update the UI after performing some processing.
      */
-    private val uiScope = CoroutineScope(Dispatchers.Main +  viewModelJob)
+    private val uiScope = CoroutineScope(Dispatchers.Main + viewModelJob)
 
     private val _saveEvent = MutableLiveData<Boolean>()
     val saveEvent: LiveData<Boolean>
@@ -35,12 +35,17 @@ class AddPostViewModel(val database: PostDao, application: Application) :
 
     private val _posts = database.getAllPosts()
 
+//    private val _navigateHome = MutableLiveData<Post?>()
+//    val navigateHome: LiveData<Post?>
+//        get() = _navigateHome
+
     val postTitle = MutableLiveData<String>()
 
     init {
         Log.i("AddPostViewModel", "AddPostViewModel created")
         _saveEvent.value = false
     }
+
     override fun onCleared() {
         super.onCleared()
         Log.i("AddPostViewModel", "AddPostViewModel destroyed")
@@ -59,7 +64,7 @@ class AddPostViewModel(val database: PostDao, application: Application) :
     /** 1.
      *  Executes when the Add button is clicked.
      */
-    fun onAdd(){
+    fun onAdd() {
         uiScope.launch {
             val newPost = Post()
             /** 2. Calling the suspend function
@@ -67,9 +72,9 @@ class AddPostViewModel(val database: PostDao, application: Application) :
              *      This way, we don't block the UI thread while waiting for the result
              */
             insert(newPost)
-            _saveEvent.value = true;
         }
     }
+
     /** 3.
      *  We define the suspend function
      *      This operation has nothing to do with the UI, so we dispatch to IO
@@ -77,13 +82,19 @@ class AddPostViewModel(val database: PostDao, application: Application) :
      *          Optimised and reserved for this kind of operations
      *      At last, we call the database function using our DAO interface
      */
-    private suspend fun insert(post: Post){
-        withContext(Dispatchers.IO){
+    private suspend fun insert(post: Post) {
+        withContext(Dispatchers.IO) {
             database.insert(post)
         }
+        _saveEvent.value = true
     }
 
-    fun updateTitle() {
-        postTitle.value = "new title"
+    /**
+     * Navigation
+     */
+    fun createFinished(){
+        _saveEvent.value = false
     }
+
+
 }
