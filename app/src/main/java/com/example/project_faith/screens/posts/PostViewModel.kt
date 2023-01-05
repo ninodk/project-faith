@@ -50,6 +50,17 @@ class PostViewModel(val database: PostDao, application: Application) :
     val description: LiveData<String>
         get() = _description
 
+    /**
+     * Navigation Event
+     *      Value changes? => we navigate
+     *      Fragment observes this event/value
+     *      Encapsulation
+     *          Private property bcs we don't want to expose this to the fragment
+     */
+    private val _navigateToDetail = MutableLiveData<Post?>()
+    val navigateToDetail: LiveData<Post?>
+        get() = _navigateToDetail
+
     init {
         Log.i("PostViewModel", "PostViewModel created")
         initializePost()
@@ -71,7 +82,12 @@ class PostViewModel(val database: PostDao, application: Application) :
             _post.value = getPostFromDatabase()
         }
     }
-
+    fun doneNavigating(){
+        _navigateToDetail.value = null
+    }
+    fun navigate(){
+        _navigateToDetail.value = _post.value
+    }
     /**
      * Keyword suspend
      *      Prepares a function for a coroutine
@@ -102,41 +118,14 @@ class PostViewModel(val database: PostDao, application: Application) :
         }
     }
 
-    fun onUpdate() {
-        uiScope.launch {
-            val post = _post?.value
-            if (post != null) {
-                updatePost(post)
-            }
-        }
-    }
-
-    private suspend fun updatePost(post: Post) {
-        withContext(Dispatchers.IO) {
-            database.update(post)
-        }
-    }
-
-    fun onDelete() {
-        uiScope.launch {
-            deletePost()
-            _post.value = null
-        }
-    }
-
-    private suspend fun deletePost() {
-        withContext(Dispatchers.IO) {
-            database.clear()
-        }
-    }
-
     fun onAddToFavorites() {
         val post = _post.value
         if (post != null) {
             _favoritePosts.value?.add(post)
         };
     }
-    fun navigateToComments(){
+
+    fun navigateToComments() {
         //TODO: navigate to comment section
     }
 }

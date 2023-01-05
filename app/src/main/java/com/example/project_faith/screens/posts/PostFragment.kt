@@ -7,10 +7,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.example.project_faith.R
 import com.example.project_faith.database.FaithDatabase
 import com.example.project_faith.databinding.FragmentPostBinding
+
 class PostFragment : Fragment() {
     private lateinit var binding: FragmentPostBinding
     private lateinit var postViewModel: PostViewModel
@@ -19,7 +22,12 @@ class PostFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_post, container, false)
         Log.i("PostFragment", "Called ViewModelProvider")
         /**
@@ -29,6 +37,7 @@ class PostFragment : Fragment() {
          *      @throws: IllegalArgumentException when value is null
          */
         val application = requireNotNull(this.activity).application
+
         /**
          * Defining a data source through a dependency of a DAO
          */
@@ -53,6 +62,14 @@ class PostFragment : Fragment() {
          * Automate communication between PostViewModel and PostView layout
          */
         binding.postViewModel = postViewModel
+
+        postViewModel.navigateToDetail.observe(viewLifecycleOwner, Observer { post ->
+            post?.let {
+                this.findNavController()
+                    .navigate(PostFragmentDirections.actionPostFragmentToPostDetailFragment(post.postId))
+                postViewModel.doneNavigating()
+            }
+        })
 
         return binding.root
     }
