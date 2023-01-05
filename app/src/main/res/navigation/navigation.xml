@@ -7,21 +7,27 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.project_faith.screens.home.HomeFragment"
-        android:label="HomeFragment" >
+        android:label="HomeFragment">
         <action
             android:id="@+id/action_homeFragment_to_addPostFragment"
             app:destination="@id/addPostFragment" />
         <action
             android:id="@+id/action_homeFragment_to_commentFragment"
             app:destination="@id/commentFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_postFragment"
+            app:destination="@id/postFragment" />
     </fragment>
     <fragment
         android:id="@+id/addPostFragment"
         android:name="com.example.project_faith.screens.addPost.AddPostFragment"
-        android:label="AddPostFragment" >
+        android:label="AddPostFragment">
         <argument
-            android:name="postTitle"
-            app:argType="string" />
+            android:name="postId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_addPostFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/commentFragment"
@@ -30,7 +36,13 @@
     <fragment
         android:id="@+id/postFragment"
         android:name="com.example.project_faith.screens.posts.PostFragment"
-        android:label="PostFragment" />
+        android:label="PostFragment">
+        <action
+            android:id="@+id/action_postFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+    </fragment>
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.project_faith.screens.profile.ProfileFragment"
@@ -43,4 +55,12 @@
         android:id="@+id/inboxFragment"
         android:name="com.example.project_faith.screens.inbox.InboxFragment"
         android:label="InboxFragment" />
+    <fragment
+        android:id="@+id/postDetailFragment"
+        android:name="com.example.project_faith.screens.posts.postDetails.PostDetailFragment"
+        android:label="PostDetailFragment">
+        <argument
+            android:name="postId"
+            app:argType="long" />
+    </fragment>
 </navigation>
