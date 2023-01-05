@@ -65,6 +65,8 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/xxs_padding"
         android:layout_marginRight="@dimen/xxs_padding"
-        android:text="submit" />
+        android:text="submit"
+        android:onClick="@{() -> addPostViewModel.onAdd()}"
+        />
     </LinearLayout>
 </layout>
