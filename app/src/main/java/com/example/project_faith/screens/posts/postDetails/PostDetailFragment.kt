@@ -7,9 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import com.example.project_faith.R
 import com.example.project_faith.database.FaithDatabase
 import com.example.project_faith.databinding.FragmentPostDetailBinding
+import com.google.android.material.snackbar.Snackbar
 
 class PostDetailFragment : Fragment() {
     private lateinit var binding: FragmentPostDetailBinding
@@ -32,7 +34,18 @@ class PostDetailFragment : Fragment() {
         binding.lifecycleOwner = this
         binding.postDetailViewModel = postDetailViewModel
 
-
+        postDetailViewModel.showSnackBarEvent.observe(viewLifecycleOwner, Observer { event ->
+            if (event == true) {
+                Snackbar.make(
+                    requireActivity().findViewById(android.R.id.content),
+                    getString(R.string.cleared_message),
+                    Snackbar.LENGTH_SHORT // Duration of message show
+                ).show()
+                // Reset state to make sure the snackbar is only shown once, even if the device
+                // has a configuration change.
+                postDetailViewModel.doneShowingSnackbar()
+            }
+        })
         return binding.root
     }
 

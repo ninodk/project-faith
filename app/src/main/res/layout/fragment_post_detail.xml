@@ -2,19 +2,83 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
     <data>
+
         <variable
             name="postDetailViewModel"
             type="com.example.project_faith.screens.posts.postDetails.PostDetailViewModel" />
+
+        <variable
+            name="commentViewModel"
+            type="com.example.project_faith.screens.comments.CommentViewModel" />
     </data>
-    <androidx.constraintlayout.widget.ConstraintLayout
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/editPost_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:insetRight="0dp"
+                android:text="Edit"
+                android:enabled="@{postDetailViewModel.editButtonVisible}"/>
+
+            <Button
+                android:id="@+id/deletePost_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delete"
+                android:onClick="@{() -> postDetailViewModel.onDelete()}"/>
+
+        </LinearLayout>
 
         <TextView
+            android:id="@+id/title_txt"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="Hello" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_height="wrap_content"
+            android:text="Title" />
+
+        <EditText
+            android:id="@+id/titleEdit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="title"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:text="@{postDetailViewModel.currentPost.description}" />
+
+        <EditText
+            android:id="@+id/linkEdit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="link"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:text="@{postDetailViewModel.currentPost.links}" />
+
+        <FrameLayout
+            android:id="@+id/commentFragment"
+            android:layout_width="match_parent"
+            android:layout_height="219dp">
+
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/mutateSubmit_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save changes" />
+
+    </LinearLayout>
 
 </layout>

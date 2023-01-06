@@ -2,6 +2,7 @@ package com.example.project_faith.screens.posts.postDetails
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.example.project_faith.database.PostDao
 import com.example.project_faith.domain.Comment
@@ -15,8 +16,8 @@ class PostDetailViewModel(
     private var viewModelJob = Job()
     private val uiScope = CoroutineScope(Dispatchers.Main + viewModelJob)
 
-    private val _currentPost = MutableLiveData<Post>()
-    val currentPost: LiveData<Post>
+    private val _currentPost = MutableLiveData<Post?>()
+    val currentPost: LiveData<Post?>
         get() = _currentPost
 
     private val _comments = MutableLiveData<ArrayList<Comment>>()
@@ -27,6 +28,29 @@ class PostDetailViewModel(
     val navigateToHome: LiveData<Boolean?>
         get() = _navigateToHome
 
+    /**
+     * Transformations
+     */
+    val editButtonVisible = Transformations.map(_currentPost) {
+        it == null
+    }
+    val deleteButtonVisible = Transformations.map(_currentPost) {
+
+    }
+
+    /**
+     * Snackbar Widget
+     *      Short feedback about an operation
+     *      Like a Toast
+     */
+    private var _showSnackBarEvent = MutableLiveData<Boolean>()
+    val showSnackBarEvent: LiveData<Boolean>
+        get() = _showSnackBarEvent
+
+    fun doneShowingSnackbar() {
+        _showSnackBarEvent.value = false
+    }
+
     fun onUpdate(post: Post) {
         uiScope.launch {
             if (post != null) {
@@ -34,6 +58,7 @@ class PostDetailViewModel(
             }
         }
     }
+
     /**
      * return@withContext???
      *
@@ -48,15 +73,17 @@ class PostDetailViewModel(
         _navigateToHome.value = true
     }
 
-    fun onDelete(post:Post) {
+    fun onDelete() {
         uiScope.launch {
-            deletePost(post)
+            _currentPost.value?.let { deletePost(it) }
         }
     }
+
     private suspend fun deletePost(post: Post) {
         withContext(Dispatchers.IO) {
             postDb.clear(post.postId)
         }
         _navigateToHome.value = true
+        _showSnackBarEvent.value = true
     }
 }
