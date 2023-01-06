@@ -48,7 +48,7 @@ class AddPostFragment : Fragment() {
          *      return a reference to an pre-existing AddPostViewModel associated with this UI Controller/Fragment
          *      This reestablishes the connection to the same ViewModel
          */
-        val arguments = AddPostFragmentArgs.fromBundle(requireArguments())
+        //val arguments = AddPostFragmentArgs.fromBundle(requireArguments())
         addPostViewModelFactory = AddPostViewModelFactory(dataSource, application)
         addPostViewModel = ViewModelProvider(this, addPostViewModelFactory)[AddPostViewModel::class.java]
         /**

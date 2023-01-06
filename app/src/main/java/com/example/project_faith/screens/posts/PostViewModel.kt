@@ -79,7 +79,7 @@ class PostViewModel(val database: PostDao, application: Application) :
          *
          */
         uiScope.launch {
-            _post.value = getPostFromDatabase()
+            _post.value = getPostFromDb()
         }
     }
     fun doneNavigating(){
@@ -94,7 +94,7 @@ class PostViewModel(val database: PostDao, application: Application) :
      *          Can be executed on main- or thread in the background
      *      Suspends execution when a coroutine calls this function
      */
-    private suspend fun getPostFromDatabase(): Post? {
+    private suspend fun getPostFromDb(): Post? {
         return withContext(Dispatchers.IO) {
             var post = database.getLatest()
             post
@@ -108,7 +108,7 @@ class PostViewModel(val database: PostDao, application: Application) :
         uiScope.launch {
             val newPost = Post()
             addPost(newPost)
-            _post.value = getPostFromDatabase()
+            _post.value = getPostFromDb()
         }
     }
 

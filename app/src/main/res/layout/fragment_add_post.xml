@@ -34,13 +34,13 @@
         android:paddingLeft="@dimen/small_padding"
         android:text="today was a good day" />
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingLeft="@dimen/small_padding"
-        android:paddingTop="@dimen/small_padding"
-        android:text="TextView" />
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/small_padding"
+            android:paddingTop="@dimen/small_padding"
+            android:text="Enter link" />
 
     <EditText
         android:id="@+id/weblink_edit"

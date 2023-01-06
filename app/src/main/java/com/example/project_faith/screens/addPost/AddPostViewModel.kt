@@ -66,7 +66,7 @@ class AddPostViewModel(val database: PostDao, application: Application) :
      */
     fun onAdd() {
         uiScope.launch {
-            val newPost = Post()
+            val newPost = Post(1, "test", 0, "https://test.com","06/01/2023")
             /** 2. Calling the suspend function
              *      This operation takes a while
              *      This way, we don't block the UI thread while waiting for the result

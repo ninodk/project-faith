@@ -7,4 +7,7 @@
     <string name="button_comment">Comment</string>
     <string name="tempusernametag">\@ninormaal</string>
     <string name="about">about</string>
+
+    <!-- Toast example message -->
+    <string name="cleared_message">All your data is gone forever.</string>
 </resources>
