@@ -1,37 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
         <variable
             name="homeViewModel"
             type="com.example.project_faith.screens.home.HomeViewModel" />
     </data>
-    <LinearLayout
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/linearLayout2"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        app:layout_constraintBottom_toBottomOf="@+id/addPost_button"
+        app:layout_constraintTop_toBottomOf="@+id/addPost_button">
 
         <TextView
             android:id="@+id/homeTitle_text"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/small_padding"
-            android:layout_marginTop="@dimen/xxs_padding"
+            android:layout_marginTop="4dp"
             android:fontFamily="@font/roboto"
             android:text="My Posts"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/usernameTag_text"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/small_padding"
-            android:layout_marginTop="@dimen/small_padding"
-            android:text="@string/tempusernametag" />
+            android:text="@string/tempusernametag"
+            app:layout_constraintBottom_toTopOf="@+id/post_list"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/post_list"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="58dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 
@@ -39,6 +51,9 @@
             android:id="@+id/addPost_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Add post" />
-    </LinearLayout>
+            android:layout_marginTop="1dp"
+            android:text="Add post"
+            app:layout_constraintStart_toStartOf="@+id/post_list"
+            app:layout_constraintTop_toBottomOf="@+id/post_list" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
