@@ -8,6 +8,9 @@ data class Post (
     @PrimaryKey(autoGenerate = true)
     var postId: Long = 0L,
 
+    @ColumnInfo(name = "title_post")
+    var title: String = "",
+
     @ColumnInfo(name = "description_post")
     var description: String = "",
 
@@ -19,4 +22,7 @@ data class Post (
 
     @ColumnInfo(name = "date_post")
     var postDate: String = "",
+
+    @ColumnInfo(name = "author_post")
+    var author: String = "",
 )
