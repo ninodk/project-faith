@@ -9,86 +9,97 @@
             type="com.example.project_faith.screens.posts.PostViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/postTitle_textview"
-            style="@style/PostPictureBox"
-            android:layout_width="0dp"
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:text="Title"
-            app:layout_constraintBottom_toTopOf="@+id/postDescription_textview"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
-
-        <TextView
-            android:id="@+id/postDescription_textview"
-            style="@style/PostPictureBox"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            android:text="Description"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.073" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/postAuthor_textview"
-            style="@style/PostPictureBox"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="@dimen/margin_wide"
-            android:text="Username handle"
-            app:layout_constraintBottom_toTopOf="@+id/postFavorite_button"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/postDescription_textview"
-            app:layout_constraintVertical_bias="0.0" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-        <Button
-            android:id="@+id/postFavorite_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="@string/button_favorite"
-            android:onClick="@{() -> postViewModel.onAddToFavorites()}"
-            app:layout_constraintBaseline_toBaselineOf="@+id/postComment_button"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/postComment_button"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent" />
+                <TextView
+                    android:id="@+id/postTitle_textview"
+                    style="@style/PostPictureBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:padding="@dimen/xxs_padding"
+                    android:text="Title"
+                    android:textColor="#616161" />
 
-        <Button
-            android:id="@+id/postComment_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="@string/button_comment"
-            android:onClick="@{() -> postViewModel.navigateToComments()}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/postFavorite_button"
-            app:layout_constraintTop_toBottomOf="@+id/postAuthor_textview"
-            app:layout_constraintVertical_bias="0.033" />
+                <TextView
+                    android:id="@+id/postDescription_textview"
+                    style="@style/PostPictureBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:text="Description"
+                    android:textColor="#616161" />
 
-<!--        <Button-->
+                <TextView
+                    android:id="@+id/postAuthor_textview"
+                    style="@style/PostPictureBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="@dimen/margin_wide"
+                    android:text="Username handle"
+                    android:textColor="#616161" />
+
+                <TextView
+                    android:id="@+id/postLinks_textview"
+                    style="@style/PostLinkStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_weight="1"
+                    android:text="Link"
+                    android:textColor="#616161" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/postFavorite_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:onClick="@{() -> postViewModel.onAddToFavorites()}"
+                        app:icon="@drawable/favorite" />
+
+                    <Button
+                        android:id="@+id/postComment_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:onClick="@{() -> postViewModel.navigateToComments()}"
+                        android:text="@string/button_comment" />
+
+                    <TextView
+                        android:id="@+id/postDate_textview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="postDate" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!--        <Button-->
 <!--            android:id="@+id/deletePost_button"-->
 <!--            android:layout_width="0dp"-->
 <!--            android:layout_height="wrap_content"-->
@@ -120,5 +131,4 @@
 <!--            app:layout_constraintTop_toBottomOf="@+id/deletePost_button"-->
 <!--            app:layout_constraintVertical_bias="0.089" />-->
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
